@@ -34,14 +34,14 @@ async  update(req, res) {
     res.json({ error: "Erro ao atualizar categorias" });
     }
 }
-async  destroy(req, res) {
+async  destroy(req, res, next) {
     try {
     const { id } = req.params;
 
     await CategoryService.delete(id);
     res.status(201).json({ message: "Categoria deletada com sucesso" });
     } catch (error) {
-    res.json({ error: "Erro ao deletar categoria" });
+    next(error)
     }
 }
 
